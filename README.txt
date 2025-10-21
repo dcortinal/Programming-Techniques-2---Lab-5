@@ -1,13 +1,40 @@
-The software works as expected. When compiling "make" in bash, an executable file called "slm" is going to be created. The way to compile the executable file is the following "./slm {an integer that represents the length of the k-grams} {a text file to train from} {an integer that represents the number of characters of the generated output}", e.g. "./slm 1 Shrek.txt 40". 
+# SLM Text Generator
 
-The whole software was tested with Shrek's movie dialogues and the result for 40 generated characters were the following:
+The software works as expected. When compiling with `make` in Bash, an executable file called `slm` will be created. Two classes where created. on lab5A files the training class and in lab5B files the generation class.  
 
-A. 1 character k-grams: "Yowlrgr.. ysiyryw jet, N. {La} Oytupr-K"
-B. 5 characters k-grams: "s} -Right. {Roaring} Swamp anyway. I'd b"
-C. 10 characters k-grams: "n' me in the back! -Ohh! You're so wrap"
-D. 20 characters k-grams: " - - You're a girl dragon! Oh, sure! I'm"
+## Compilation
 
-As it is shown above, every time the length of the k-gram is augmented the legibility of the output increases. On case A only one word is formed (jet), however, this word is not mentioned in the whole movie, so this is pure randomness. On Case B we see that 5 word structures are formed, all mentioned in the movie. On case C everything, except for "n'" is a proper English word, however it is understandable due to the amount of "can't"s or "don't"s in the movie. Finally, on case D everything is already a word, it even mentions a girl dragon which is a character of the movie. 
+To compile and run the executable, use the following syntax:
 
-As expected as the length of the k-grams increase the pattern recognition capacity of the program does as well, generating more legible phrases every time.
+**Example:**
+./slm 1 Shrek.txt 40  
+
+## Results
+
+The software was tested using Shrek's movie dialogues. The generated output for 40 characters is shown below for different k-gram lengths:
+
+- **A. (1-character k-grams):**  
+"Yowlrgr.. ysiyryw jet, N. {La} Oytupr-K"
+
+- **B. (5-character k-grams):**  
+"s} -Right. {Roaring} Swamp anyway. I'd b"
+
+- **C. (10-character k-grams):**  
+"n' me in the back! -Ohh! You're so wrap"
+
+- **D. (20-character k-grams):**  
+" - - You're a girl dragon! Oh, sure! I'm"
+
+
+As shown above, increasing the k-gram length improves the legibility of the output:  
+
+- In **Case A** (1-character k-grams), only one recognizable word ("jet") appears. This word is not mentioned in the movie, so the result is pure randomness.  
+- In **Case B** (5-character k-grams), several word structures are formed, all of which appear in the movie.  
+- In **Case C** (10-character k-grams), almost all outputs are proper English words. While some contractions like "n'" appear, the output is still understandable due to the frequency of similar words in the movie.  
+- In **Case D** (20-character k-grams), every word is properly formed, even including a reference to a "girl dragon," a character from the movie.  
+
+## Conclusion
+
+As expected, increasing the length of the k-grams enhances the program's pattern recognition ability, generating increasingly legible and coherent text.
+
 
